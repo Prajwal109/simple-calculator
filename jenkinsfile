@@ -1,0 +1,27 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Clone Repo') {
+            steps {
+                git 'https://github.com/your-username/your-repo.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                script {
+                    dockerImage = docker.build("simple-calculator")
+                }
+            }
+        }
+
+        stage('Run Calculator') {
+            steps {
+                script {
+                    dockerImage.run("add 5 3")
+                }
+            }
+        }
+    }
+}
